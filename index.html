@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人健身规划 · 183cm / 85kg</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --text: #f0f0f0;
+    --muted: #666;
+    --border: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,255,71,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 110px);
+    line-height: 0.9;
+    color: var(--text);
+    letter-spacing: 2px;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-goal {
+    margin-top: 30px;
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section {
+    padding: 60px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+
+  .section-title span {
+    color: var(--accent);
+  }
+
+  /* Weekly Schedule */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 12px;
+    position: relative;
+    transition: border-color 0.2s;
+    min-height: 260px;
+  }
+
+  .day-card:hover {
+    border-color: var(--accent);
+  }
+
+  .day-card.rest {
+    opacity: 0.6;
+  }
+
+  .day-card.rest:hover {
+    border-color: var(--muted);
+    opacity: 0.8;
+  }
+
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .day-focus {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-card.rest .day-focus {
+    color: var(--muted);
+  }
+
+  .exercise-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exercise-item {
+    font-size: 12px;
+    color: #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .exercise-name {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  .exercise-detail {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .cardio-tag {
+    display: inline-block;
+    background: rgba(255, 107, 53, 0.15);
+    color: var(--accent2);
+    font-size: 10px;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+
+  /* Nutrition */
+  .nutrition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .macro-display {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+
+  .macro-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .macro-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .macro-label {
+    width: 60px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .macro-bar-wrap {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .macro-bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  .macro-bar.protein { background: var(--accent); }
+  .macro-bar.carb { background: #47b8ff; }
+  .macro-bar.fat { background: var(--accent2); }
+
+  .macro-val {
+    width: 80px;
+    text-align: right;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .macro-val small {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .calorie-display {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .calorie-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .calorie-unit {
+    font-size: 16px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Meal Plan */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .meal-card.breakfast::before { background: var(--accent); }
+  .meal-card.lunch::before { background: #47b8ff; }
+  .meal-card.dinner::before { background: var(--accent2); }
+  .meal-card.snack::before { background: #a855f7; }
+
+  .meal-time {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .meal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .meal-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .meal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .meal-item-name {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .meal-item-amount {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .meal-cal {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .meal-cal span {
+    color: var(--accent);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+  }
+
+  /* Tips */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .tip-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .tip-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .tip-text {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  /* Progress indicator */
+  .phase-banner {
+    background: linear-gradient(135deg, var(--surface2), var(--surface));
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .phase-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .phase-item-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .phase-item-value {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .nutrition-grid { grid-template-columns: 1fr; }
+    .meal-grid { grid-template-columns: repeat(2, 1fr); }
+    .tips-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 60px 24px 40px; }
+    .section { padding: 40px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .week-grid { grid-template-columns: 1fr 1fr; }
+    .meal-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 56px; }
+  }
+
+  /* Animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section {
+    animation: fadeUp 0.5s ease both;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">个人训练计划 · 2026版</div>
+  <h1>BODY<br><span>RECOMP</span><br>PLAN</h1>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">183</div>
+      <div class="stat-label">身高 cm</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">85</div>
+      <div class="stat-label">体重 kg</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">25.4</div>
+      <div class="stat-label">BMI</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">~2400</div>
+      <div class="stat-label">每日热量 kcal</div>
+    </div>
+  </div>
+  <div class="hero-goal">目标：减脂增肌 · 肌肉线条塑造</div>
+</div>
+
+<!-- WEEKLY TRAINING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-title">每周 <span>训练计划</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;">5天力量训练 · 2天主动恢复</div>
+    </div>
+  </div>
+
+  <div class="phase-banner">
+    <div class="phase-item">
+      <div class="phase-item-label">训练周期</div>
+      <div class="phase-item-value">12周 减脂塑形期</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-item-label">训练模式</div>
+      <div class="phase-item-value">PPL + 有氧结合</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-item-label">每次时长</div>
+      <div class="phase-item-value">60–75 分钟</div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-item-label">组间休息</div>
+      <div class="phase-item-value">60–90 秒</div>
+    </div>
+  </div>
+
+  <div class="week-grid">
+
+    <!-- Monday -->
+    <div class="day-card">
+      <div class="day-name">MON</div>
+      <div class="day-focus">推 · 胸 / 肩 / 三头</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">哑铃卧推</span>
+          <span class="exercise-detail">4组 × 10–12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">上斜哑铃推</span>
+          <span class="exercise-detail">3组 × 10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">哑铃肩推</span>
+          <span class="exercise-detail">4组 × 10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">侧平举</span>
+          <span class="exercise-detail">3组 × 15次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">三头绳索下压</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+      </ul>
+      <div class="cardio-tag">+ 15min LISS 有氧</div>
+    </div>
+
+    <!-- Tuesday -->
+    <div class="day-card">
+      <div class="day-name">TUE</div>
+      <div class="day-focus">拉 · 背 / 二头</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">引体向上</span>
+          <span class="exercise-detail">4组 × 6–10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">坐姿划船</span>
+          <span class="exercise-detail">4组 × 10–12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">单臂哑铃划船</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">面拉</span>
+          <span class="exercise-detail">3组 × 15次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">哑铃弯举</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+      </ul>
+      <div class="cardio-tag">+ 15min LISS 有氧</div>
+    </div>
+
+    <!-- Wednesday -->
+    <div class="day-card">
+      <div class="day-name">WED</div>
+      <div class="day-focus">腿 · 股四 / 臀</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">深蹲</span>
+          <span class="exercise-detail">4组 × 8–10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">腿举</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">保加利亚分腿蹲</span>
+          <span class="exercise-detail">3组 × 10次/侧</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">腿屈伸</span>
+          <span class="exercise-detail">3组 × 15次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">站姿提踵</span>
+          <span class="exercise-detail">4组 × 20次</span>
+        </li>
+      </ul>
+      <div class="cardio-tag">+ 20min HIIT</div>
+    </div>
+
+    <!-- Thursday -->
+    <div class="day-card">
+      <div class="day-name">THU</div>
+      <div class="day-focus">推 · 胸 / 肩 变式</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">双杠臂屈伸</span>
+          <span class="exercise-detail">4组 × 8–12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">蝴蝶机夹胸</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">阿诺德推举</span>
+          <span class="exercise-detail">4组 × 10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">绳索前平举</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">头顶三头伸</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+      </ul>
+      <div class="cardio-tag">+ 15min LISS 有氧</div>
+    </div>
+
+    <!-- Friday -->
+    <div class="day-card">
+      <div class="day-name">FRI</div>
+      <div class="day-focus">拉 · 背 / 腿后侧</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">硬拉</span>
+          <span class="exercise-detail">4组 × 6–8次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">高位下拉</span>
+          <span class="exercise-detail">4组 × 10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">俯身杠铃划船</span>
+          <span class="exercise-detail">3组 × 10次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">腿弯举</span>
+          <span class="exercise-detail">4组 × 12次</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">锤式弯举</span>
+          <span class="exercise-detail">3组 × 12次</span>
+        </li>
+      </ul>
+      <div class="cardio-tag">+ 20min HIIT</div>
+    </div>
+
+    <!-- Saturday -->
+    <div class="day-card rest">
+      <div class="day-name">SAT</div>
+      <div class="day-focus">主动恢复日</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">瑜伽 / 拉伸</span>
+          <span class="exercise-detail">30–45分钟</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">泡沫轴放松</span>
+          <span class="exercise-detail">全身 15分钟</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">散步 / 轻骑车</span>
+          <span class="exercise-detail">30分钟低强度</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sunday -->
+    <div class="day-card rest">
+      <div class="day-name">SUN</div>
+      <div class="day-focus">完全休息日</div>
+      <ul class="exercise-list">
+        <li class="exercise-item">
+          <span class="exercise-name">充足睡眠</span>
+          <span class="exercise-detail">7–9 小时</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">核心拉伸</span>
+          <span class="exercise-detail">可选 10分钟</span>
+        </li>
+        <li class="exercise-item">
+          <span class="exercise-name">补水 & 营养</span>
+          <span class="exercise-detail">为下周充能</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- NUTRITION -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-title">每日 <span>营养目标</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;">轻微热量盈余 · 高蛋白策略</div>
+    </div>
+  </div>
+
+  <div class="nutrition-grid">
+    <div class="macro-display">
+      <div class="macro-title">每日热量目标</div>
+      <div class="calorie-display">
+        <div class="calorie-num">2400</div>
+        <div class="calorie-unit">kcal / 训练日<br><span style="font-size:12px;color:#555">休息日 ~2000 kcal</span></div>
+      </div>
+      <div class="macro-row">
+        <div class="macro-label">蛋白质</div>
+        <div class="macro-bar-wrap"><div class="macro-bar protein" style="width:35%"></div></div>
+        <div class="macro-val">190g <small>/ 天</small></div>
+      </div>
+      <div class="macro-row">
+        <div class="macro-label">碳水</div>
+        <div class="macro-bar-wrap"><div class="macro-bar carb" style="width:45%"></div></div>
+        <div class="macro-val">260g <small>/ 天</small></div>
+      </div>
+      <div class="macro-row">
+        <div class="macro-label">脂肪</div>
+        <div class="macro-bar-wrap"><div class="macro-bar fat" style="width:22%"></div></div>
+        <div class="macro-val">70g <small>/ 天</small></div>
+      </div>
+      <div style="margin-top:20px;font-size:12px;color:var(--muted);line-height:1.8;">
+        蛋白质 2.2g/kg · 热量缺口约300–400 kcal/天<br>
+        训练后30分钟内补充蛋白质+碳水
+      </div>
+    </div>
+
+    <div>
+      <div class="macro-display" style="margin-bottom:16px;">
+        <div class="macro-title">饮水目标</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:#47b8ff;line-height:1;">3.0L <span style="font-size:16px;color:var(--muted);font-family:'Noto Sans SC',sans-serif;font-weight:300;">/ 天</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">训练时额外补充 500–750ml</div>
+      </div>
+      <div class="macro-display">
+        <div class="macro-title">推荐补剂（可选）</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <span>乳清蛋白粉</span>
+            <span style="color:var(--accent)">训练后 25–30g</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <span>肌酸</span>
+            <span style="color:var(--accent)">每日 5g</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <span>维生素D3</span>
+            <span style="color:var(--accent)">2000–4000 IU</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span>Omega-3 鱼油</span>
+            <span style="color:var(--accent)">2–3g / 天</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meal Plan -->
+  <div style="margin-top:24px;">
+    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">每日参考食谱（训练日）</div>
+    <div class="meal-grid">
+
+      <div class="meal-card breakfast">
+        <div class="meal-time">07:00</div>
+        <div class="meal-name">早餐</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">燕麦片</span>
+            <span class="meal-item-amount">80g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">全蛋 + 蛋白</span>
+            <span class="meal-item-amount">2全蛋 + 3蛋白</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">牛奶</span>
+            <span class="meal-item-amount">250ml 脱脂</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">香蕉</span>
+            <span class="meal-item-amount">1根</span>
+          </li>
+        </ul>
+        <div class="meal-cal">约 <span>620</span> kcal</div>
+      </div>
+
+      <div class="meal-card lunch">
+        <div class="meal-time">12:00</div>
+        <div class="meal-name">午餐</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">糙米 / 米饭</span>
+            <span class="meal-item-amount">150g（熟重）</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">鸡胸肉</span>
+            <span class="meal-item-amount">200g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">西兰花 + 胡萝卜</span>
+            <span class="meal-item-amount">200g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">橄榄油</span>
+            <span class="meal-item-amount">1茶匙</span>
+          </li>
+        </ul>
+        <div class="meal-cal">约 <span>720</span> kcal</div>
+      </div>
+
+      <div class="meal-card snack">
+        <div class="meal-time">15:30 · 训练前</div>
+        <div class="meal-name">训练前餐</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">全麦面包</span>
+            <span class="meal-item-amount">2片</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">花生酱</span>
+            <span class="meal-item-amount">15g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">希腊酸奶</span>
+            <span class="meal-item-amount">150g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">苹果</span>
+            <span class="meal-item-amount">1个</span>
+          </li>
+        </ul>
+        <div class="meal-cal">约 <span>440</span> kcal</div>
+      </div>
+
+      <div class="meal-card snack" style="border-top-color:#22c55e;">
+        <div class="meal-time" style="color:#22c55e;">训练后 30min</div>
+        <div class="meal-name">训练后补充</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">乳清蛋白粉</span>
+            <span class="meal-item-amount">1勺 (30g)</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">白米饭</span>
+            <span class="meal-item-amount">100g（熟重）</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">香蕉</span>
+            <span class="meal-item-amount">1根</span>
+          </li>
+        </ul>
+        <div class="meal-cal" style="color:#22c55e;">约 <span style="color:#22c55e;">380</span> kcal · 快速碳水</div>
+      </div>
+
+      <div class="meal-card dinner">
+        <div class="meal-time">19:30</div>
+        <div class="meal-name">晚餐</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">三文鱼 / 牛肉</span>
+            <span class="meal-item-amount">200g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">红薯</span>
+            <span class="meal-item-amount">150g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">菠菜 + 番茄</span>
+            <span class="meal-item-amount">200g</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">橄榄油</span>
+            <span class="meal-item-amount">1汤匙</span>
+          </li>
+        </ul>
+        <div class="meal-cal">约 <span>680</span> kcal</div>
+      </div>
+
+      <div class="meal-card" style="border-top: 3px solid #666;">
+        <div class="meal-time">21:30 · 睡前</div>
+        <div class="meal-name">夜间补充</div>
+        <ul class="meal-items">
+          <li class="meal-item">
+            <span class="meal-item-name">低脂牛奶 / 酪蛋白</span>
+            <span class="meal-item-amount">300ml</span>
+          </li>
+          <li class="meal-item">
+            <span class="meal-item-name">坚果（核桃/杏仁）</span>
+            <span class="meal-item-amount">30g</span>
+          </li>
+        </ul>
+        <div class="meal-cal" style="color:var(--muted);">约 <span style="color:var(--muted);">250</span> kcal · 慢速蛋白</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="section" style="border-bottom:none;">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-title">关键 <span>训练守则</span></div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">📈</div>
+      <div class="tip-title">渐进超负荷</div>
+      <div class="tip-text">每1–2周在某个动作上增加2.5–5kg或多1–2次，这是增肌的核心原则。记录每次训练的重量和次数。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">😴</div>
+      <div class="tip-title">睡眠优先</div>
+      <div class="tip-text">肌肉生长发生在睡眠中。保证每晚7–9小时高质量睡眠，睡前1小时远离手机蓝光。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-title">动作质量</div>
+      <div class="tip-text">宁可用轻重量把动作做标准，也不要用错误姿势堆砌大重量。控制离心（下放）阶段2–3秒。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔥</div>
+      <div class="tip-title">有氧策略</div>
+      <div class="tip-text">LISS（低强度稳态，65% 心率）用于恢复，HIIT（高强度间歇）每周不超过3次，避免肌肉分解。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-title">碳水时机</div>
+      <div class="tip-text">训练前1–1.5小时和训练后立即补充碳水+蛋白质。晚餐后减少精制碳水，选择慢消化食物。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-title">进度追踪</div>
+      <div class="tip-text">每2周同一时间（晨起空腹）称重并拍照对比，体重变化±1kg内属正常。以镜子和体态为主要判断标准。</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;padding:24px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent2);">
+    <div style="font-size:11px;letter-spacing:3px;color:var(--accent2);text-transform:uppercase;margin-bottom:12px;">⚠ 重要提示</div>
+    <div style="font-size:13px;color:#aaa;line-height:1.8;">
+      你目前 BMI 25.4 处于超重临界，体内有一定脂肪储备，<strong style="color:var(--text);">适合采用热量缺口策略</strong>。推荐每天比维持热量少 300–400 kcal，配合高蛋白饮食和系统力量训练，可以在保留肌肉的同时稳定减脂。
+      目标是每月减少 1–1.5kg 体重，不要追求过快。明显的腹肌线条通常需要体脂降至 <strong style="color:var(--accent);">12–15%</strong> 以下才能显现。
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:40px;font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">
+  PERSONAL FITNESS PLAN · 183CM / 85KG · 2026
+</div>
+
+</body>
+</html>
